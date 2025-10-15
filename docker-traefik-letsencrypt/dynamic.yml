@@ -1,0 +1,28 @@
+
+http:
+  routers:
+    servidor1:
+      rule: "Host(`app01.seudominio.com.br`)"
+      entryPoints: [websecure]
+      service: app01
+      tls:
+        certResolver: letsencrypt
+
+    servidor2:
+      rule: "Host(`app02.seudominio.com.br`)"
+      entryPoints: [websecure]
+      service: app02
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    app01:
+      loadBalancer:
+        servers:
+          - url: "http://nome_container_app01:80"
+
+    app02:
+      loadBalancer:
+        servers:
+          - url: "http://nome_container_app02:80"
+
